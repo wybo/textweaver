@@ -1,3 +1,11 @@
+*0.7.0* (6 December 2026)
+
+* Modernized for Ruby 3.4 and up (tested on Ruby 4.0)
+* TextWeaver::InsertPosition is now an immutable Data object
+* add_opening and add_closing return the weaver, so they can be chained
+* Tests moved to Minitest and extended with edge cases
+
+
 *0.6.5* (25 June 2009)
 
 * Updated docs
