@@ -1,57 +1,38 @@
-# BodyPositions allow one to point to a position in a Logi, and insert
-# some text there.
+# frozen_string_literal: true
 
-class TextWeaver::InsertPosition
-  include Comparable
-
-  attr_accessor :position, :set, :text
-
-  ### Constructors
-
-  # Initializes a new InsertPosition.
+class TextWeaver
+  # InsertPositions point to a position in a text, at which some other text
+  # is to be inserted.
   #
-  def initialize(position, set, text)
-    if position < 0
-      raise TextWeaver::Error.new(position, set), 'Tried to create a negative InsertPosition'
+  # Sets are used for keeping different kinds of tags apart. Openings have
+  # positive sets, closings negative ones.
+  InsertPosition = Data.define(:position, :set, :text) do
+    include Comparable
+
+    def initialize(position:, set:, text:)
+      raise Error.new(position, set), "Tried to create a negative InsertPosition" if position.negative?
+
+      super
     end
 
-    self.position = position
-    self.set = set
-    self.text = text
-  end
+    # First the positions are compared.
+    #
+    #     position 1 < position 4
+    #
+    # If those are equal the sets are compared.
+    #
+    #     set -2 < set -1
+    #
+    # If the sets are also equal, a TextWeaver::Error is raised, as things
+    # in the same set cannot be inserted at the same position.
+    def <=>(other)
+      comparison = (position <=> other.position).nonzero? || (set <=> other.set)
+      raise Error.new(position, set), "Overlap between same set of InsertPositions" if comparison.zero?
 
-  ### Methods
-
-  # Comparison
-
-  # First the positions are compared.
-  #
-  #     1 > 4 => true
-  #     2 > 3 => true
-  #
-  # If those are equal the sets are compared.
-  #
-  #     -2 < -1
-  #
-  # If the sets are also equal, an exception is thrown.
-  #
-  # Sets are used for keeping links apart from comments, etc...
-  # Both links and comments etc. should be clustered and parsed from
-  # templates as clusters.
-  #
-  def <=>(other)
-    if self.position < other.position
-      return -1
-    elsif self.position > other.position
-      return 1
-    else
-      if self.set < other.set
-        return -1
-      elsif self.set > other.set
-        return 1
-      else
-        raise TextWeaver::Error.new(position, set), 'Overlap between same set of BodyPositions'
-      end
+      comparison
     end
+
+    # Equal if the position, set and text are all equal.
+    def ==(other) = eql?(other)
   end
 end

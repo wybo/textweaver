@@ -15,7 +15,6 @@ First require it.
 
   $ irb
 
-  > require 'rubygems'
   > require 'textweaver'
 
 You can create a TextWeaver with any text.
@@ -39,6 +38,8 @@ Possibly with additionally some different tag-types.
 
   > w.weave 
   => "a(<bcd>)e"
+
+TextWeaver requires Ruby 3.4 or newer.
 
 ## Installation
 
@@ -69,3 +70,5 @@ to update the corresponding unit test(s).
 3. Commit your changes (`git commit -am 'Added some feature'`)
 4. Push to the branch (`git push origin my-new-feature`)
 5. Create new Pull Request
+
+Run the tests and the linter with `bundle exec rake`.

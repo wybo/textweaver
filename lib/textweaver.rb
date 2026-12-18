@@ -1,1 +1,3 @@
-require 'text_weaver'
+# frozen_string_literal: true
+
+require_relative "text_weaver"
